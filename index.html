@@ -1,0 +1,2928 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>รายงานการประชุมข้าราชการและเจ้าหน้าที่ สคม.ระนอง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #ffc2e8;
+      --bg-subtle: #fdf2f8;
+      --surface: #ffffff;
+      --border: #e5d4df;
+      --border-soft: #f3e4ee;
+      --ink: #1f2428;
+      --muted: #5f6368;
+      --brand: #be185d;
+      --brand-hover: #9d174d;
+      --brand-light: #fce7f3;
+      --brand-ink: #ffffff;
+      --focus-bar: #db2777;
+      --danger: #d93025;
+      --danger-bg: #fce8e6;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.05);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --font: "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background-color: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: var(--space-2) var(--space-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: flex;
+      gap: var(--space-1);
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    }
+
+    .tab-btn:hover {
+      color: var(--brand);
+      background-color: var(--bg-subtle);
+    }
+
+    .tab-btn.active {
+      color: var(--brand);
+      border-bottom-color: var(--brand);
+    }
+
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--focus-bar);
+      outline-offset: -2px;
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--brand);
+      background: var(--brand-light);
+      border: 1px solid rgba(190, 24, 93, 0.25);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mode-btn:hover {
+      background: #fbcfe8;
+    }
+
+    .mode-btn.editing {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: var(--brand);
+    }
+
+    .mode-btn:focus-visible {
+      outline: 2px solid var(--focus-bar);
+      outline-offset: 2px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: var(--space-3) var(--space-3) 48px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: var(--space-4) var(--space-4) 56px;
+      }
+      .topbar-inner {
+        padding: var(--space-2) var(--space-4);
+      }
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* Form Cards */
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: var(--space-5) var(--space-4);
+      margin-bottom: var(--space-3);
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: var(--space-6);
+      }
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: transparent;
+      transition: background-color 0.15s ease;
+    }
+
+    .card:focus-within::before,
+    .card.is-editing::before {
+      background: var(--focus-bar);
+    }
+
+    .card.has-error {
+      border-color: var(--danger);
+    }
+
+    .card.has-error::before {
+      background: var(--danger);
+    }
+
+    .title-card {
+      border-top: 10px solid var(--brand);
+      padding-top: var(--space-5);
+    }
+
+    .form-title {
+      margin: 0 0 var(--space-2);
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    @media (min-width: 640px) {
+      .form-title {
+        font-size: 1.65rem;
+      }
+    }
+
+    .form-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      white-space: pre-wrap;
+    }
+
+    .required-note {
+      margin-top: var(--space-4);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.85rem;
+      color: var(--danger);
+    }
+
+    /* Inline Edit Controls */
+    .edit-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .edit-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brand);
+      margin-bottom: var(--space-1);
+    }
+
+    .edit-input,
+    .edit-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fafafa;
+      color: var(--ink);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .edit-input-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .edit-textarea {
+      min-height: 68px;
+      resize: vertical;
+      font-size: 0.95rem;
+    }
+
+    .edit-input:focus,
+    .edit-textarea:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(190, 24, 93, 0.14);
+    }
+
+    .edit-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Field Labels & Inputs */
+    .field-label {
+      display: block;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: var(--space-4);
+    }
+
+    .req-star {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    .text-input {
+      width: 100%;
+      max-width: 420px;
+      padding: 10px 2px 8px;
+      border: none;
+      border-bottom: 1.5px dotted #9aa0a6;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.98rem;
+      border-radius: 0;
+      transition: border-color 0.15s ease;
+    }
+
+    .text-input::placeholder {
+      color: #80868b;
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-bottom: 2px solid var(--brand);
+    }
+
+    .long-text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 2px 8px;
+      border: none;
+      border-bottom: 1.5px dotted #9aa0a6;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      border-radius: 0;
+      resize: vertical;
+      transition: border-color 0.15s ease;
+    }
+
+    .long-text-input::placeholder {
+      color: #80868b;
+    }
+
+    .long-text-input:focus {
+      outline: none;
+      border-bottom: 2px solid var(--brand);
+    }
+
+    /* Checkbox List */
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 10px 10px;
+      margin: 0 -10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+      user-select: none;
+    }
+
+    .checkbox-item:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--brand);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-item span {
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    /* Validation Error */
+    .error-msg {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-top: var(--space-3);
+      font-size: 0.85rem;
+      color: var(--danger);
+    }
+
+    .card.has-error .error-msg {
+      display: flex;
+    }
+
+    /* Report Attachment Card */
+    .doc-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .doc-caption {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .upload-zone {
+      border: 2px dashed #f4a8d4;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      padding: var(--space-6) var(--space-4);
+      text-align: center;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .upload-zone.dragover {
+      border-color: var(--brand);
+      background: #fce7f3;
+    }
+
+    .upload-icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto var(--space-2);
+      color: var(--brand);
+    }
+
+    .upload-title {
+      margin: 0 0 var(--space-1);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .upload-sub {
+      margin: 0 0 var(--space-4);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .file-input-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .doc-preview-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .doc-file-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: 10px 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      flex-wrap: wrap;
+    }
+
+    .doc-file-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-width: 0;
+    }
+
+    .doc-file-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 220px;
+    }
+
+    @media (min-width: 640px) {
+      .doc-file-name {
+        max-width: 340px;
+      }
+    }
+
+    .doc-file-size {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .doc-file-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .doc-image-frame {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #f8fafc;
+      cursor: zoom-in;
+    }
+
+    .doc-image-frame img {
+      width: 100%;
+      height: auto;
+    }
+
+    .pdf-frame-wrap {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 460px;
+      border: 0;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .pdf-frame {
+        height: 580px;
+      }
+    }
+
+    .pdf-pages-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin-top: var(--space-2);
+    }
+
+    .pdf-page-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    .pdf-page-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .pdf-page-label {
+      padding: 6px 10px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .pdf-loading {
+      padding: var(--space-5) var(--space-4);
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+    }
+
+    .section-edit-wrap {
+      margin-bottom: var(--space-3);
+    }
+
+    .doc-error {
+      margin-top: var(--space-2);
+      font-size: 0.85rem;
+      color: var(--danger);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--focus-bar);
+      outline-offset: 2px;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: #bdc1c6;
+    }
+
+    .btn-ghost-danger {
+      background: transparent;
+      color: var(--danger);
+      border-color: transparent;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+
+    .btn-ghost-danger:hover {
+      background: var(--danger-bg);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    /* Form Actions Row */
+    .form-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .btn-clear {
+      background: transparent;
+      border: none;
+      color: var(--brand);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn-clear:hover {
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    /* Success State Card */
+    .success-card {
+      text-align: center;
+      padding: var(--space-6) var(--space-4);
+    }
+
+    .success-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto var(--space-3);
+      border-radius: 50%;
+      background: var(--brand-light);
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .success-title {
+      margin: 0 0 var(--space-2);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .success-desc {
+      margin: 0 0 var(--space-5);
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .success-actions {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    /* Responses View */
+    .responses-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-4);
+    }
+
+    .responses-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .responses-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .responses-controls {
+        width: auto;
+      }
+    }
+
+    .filter-select {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.9rem;
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .filter-select:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(190, 24, 93, 0.14);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 calc(var(--space-4) * -1);
+      padding: 0 var(--space-4);
+    }
+
+    @media (min-width: 640px) {
+      .table-wrap {
+        margin: 0;
+        padding: 0;
+      }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.9rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+      color: var(--ink);
+    }
+
+    tbody tr:hover {
+      background: #fdf4f9;
+    }
+
+    tbody tr.row-not-certified {
+      background: #fef2f2;
+    }
+
+    tbody tr.row-not-certified:hover {
+      background: #fee2e2;
+    }
+
+    tbody tr.row-not-certified td:first-child {
+      border-left: 4px solid var(--danger);
+    }
+
+    .col-num {
+      text-align: right;
+      width: 48px;
+      color: var(--muted);
+    }
+
+    .col-actions {
+      text-align: right;
+      width: 64px;
+    }
+
+    .dept-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .dept-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 0.8rem;
+      background: var(--brand-light);
+      color: #831843;
+      border-radius: 999px;
+    }
+
+    .dept-tag.cert-tag-revision {
+      background: var(--danger-bg);
+      color: #b91c1c;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px var(--space-4);
+      color: var(--muted);
+    }
+
+    .empty-state-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto var(--space-3);
+      color: #9aa0a6;
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    /* Modals (Lightbox & Confirm) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 420px;
+      width: 100%;
+      padding: var(--space-5);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-title {
+      margin: 0 0 var(--space-2);
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .modal-body {
+      margin: 0 0 var(--space-5);
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-2);
+    }
+
+    .lightbox-box {
+      position: relative;
+      max-width: 96vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-2);
+    }
+
+    .lightbox-img {
+      max-width: 96vw;
+      max-height: 84vh;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      background: var(--surface);
+      color: var(--ink);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 6px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Admin Controls & Status */
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .admin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .admin-btn:hover {
+      background: #f8fafc;
+      border-color: #bdc1c6;
+    }
+
+    .admin-btn:focus-visible {
+      outline: 2px solid var(--focus-bar);
+      outline-offset: 2px;
+    }
+
+    .admin-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--brand);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: var(--space-3) var(--space-4);
+      margin-bottom: var(--space-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .admin-status-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .status-pill.published {
+      background: var(--brand-light);
+      color: #831843;
+    }
+
+    .status-pill.draft {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .admin-meta-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .admin-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .modal-field {
+      margin-bottom: var(--space-3);
+    }
+
+    .modal-field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: var(--space-1);
+    }
+
+    .modal-error {
+      margin: 0 0 var(--space-3);
+      font-size: 0.85rem;
+      color: var(--danger);
+    }
+
+    .modal-note {
+      margin: 0 0 var(--space-4);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .readonly-doc-empty {
+      text-align: center;
+      padding: var(--space-5) var(--space-4);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: #fafafa;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .sync-row {
+      width: 100%;
+      padding-top: var(--space-2);
+      margin-top: var(--space-1);
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #9aa0a6;
+      flex-shrink: 0;
+    }
+
+    .sync-dot.ok {
+      background: var(--brand);
+    }
+
+    .sync-dot.err {
+      background: var(--danger);
+    }
+
+    .sync-dot.loading {
+      background: #d97706;
+    }
+
+    .db-link {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    .db-link:hover {
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="tabs" role="tablist" aria-label="มุมมองแบบฟอร์มและรายงาน">
+        <button type="button" id="tabForm" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panelForm">แบบฟอร์ม</button>
+        <button type="button" id="tabResponses" class="tab-btn hidden" role="tab" aria-selected="false" aria-controls="panelResponses">รายงานการตอบรับ</button>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" id="btnToggleEdit" class="mode-btn hidden" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span id="btnToggleEditText">แก้ไขหัวข้อ</span>
+        </button>
+        <button type="button" id="btnAdminAuth" class="admin-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span id="btnAdminAuthText">เข้าสู่ระบบ Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- FORM VIEW -->
+    <section id="panelForm" class="view-panel active" role="tabpanel" aria-labelledby="tabForm">
+      <!-- Admin Control Bar (Visible only to Admin) -->
+      <div id="adminBar" class="admin-bar hidden" aria-label="แถบควบคุมสำหรับผู้ดูแลระบบ">
+        <div class="admin-status-group">
+          <span id="publishStatusPill" class="status-pill published">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="publishStatusText">เผยแพร่แล้ว</span>
+          </span>
+          <span id="publishMetaText" class="admin-meta-text">ผู้ใช้ทั่วไปสามารถเปิดดูและส่งแบบฟอร์มได้</span>
+        </div>
+        <div class="admin-bar-actions">
+          <button type="button" id="btnPublishForm" class="btn btn-primary btn-sm">เผยแพร่</button>
+          <button type="button" id="btnUnpublishForm" class="btn btn-secondary btn-sm">ยกเลิกการเผยแพร่</button>
+          <button type="button" id="btnOpenChangePass" class="btn btn-secondary btn-sm">เปลี่ยนรหัส Admin</button>
+        </div>
+        <div class="sync-row">
+          <div class="sync-status">
+            <span id="syncDot" class="sync-dot loading" aria-hidden="true"></span>
+            <span id="syncText">กำลังเชื่อมต่อ Firebase Realtime Database...</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <a class="db-link" href="https://skmranong-6e1c7-default-rtdb.asia-southeast1.firebasedatabase.app/" target="_blank" rel="noopener">Firebase RTDB</a>
+            <button type="button" id="btnSyncNow" class="btn btn-secondary btn-sm">ซิงก์ข้อมูล</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unpublished Notice (Shown to General Users when Form is Draft/Unpublished) -->
+      <div id="unpublishedCard" class="card title-card success-card hidden" role="status">
+        <div class="success-icon" style="background: #fef3c7; color: #92400e;" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h2 class="success-title">แบบฟอร์มนี้ยังไม่เปิดเผยแพร่</h2>
+        <p class="success-desc">ขณะนี้แบบฟอร์มอยู่ในสถานะฉบับร่าง กรุณารอผู้ดูแลระบบ (Admin) ดำเนินการเผยแพร่ก่อนเข้ากรอกข้อมูล</p>
+      </div>
+
+      <!-- Success Confirmation (Shown after Submit) -->
+      <div id="successCard" class="card title-card success-card hidden" role="status" aria-live="polite">
+        <div class="success-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2 class="success-title">บันทึกการตอบรับข้อมูลเรียบร้อยแล้ว</h2>
+        <p id="successDetail" class="success-desc">ระบบได้บันทึกข้อมูลการรับทราบรายงานการประชุมของท่านไว้ในรายงานการตอบรับแล้ว</p>
+        <div class="success-actions">
+          <button type="button" id="btnSubmitAnother" class="btn btn-secondary">ส่งข้อมูลเพิ่ม</button>
+          <button type="button" id="btnGoResponses" class="btn btn-primary">ดูรายงานการตอบรับ</button>
+        </div>
+      </div>
+
+      <!-- Main Form -->
+      <form id="meetingForm" novalidate>
+        <!-- Card 1: Title & Description -->
+        <div id="cardTitle" class="card title-card">
+          <div id="titleViewMode">
+            <h1 id="displayFormTitle" class="form-title">รายงานการประชุมทีมสหวิชาชีพภายใน ครั้งที่ 11/2569</h1>
+            <p id="displayFormDesc" class="form-desc">คำอธิบายแบบฟอร์ม</p>
+          </div>
+
+          <div id="titleEditMode" class="edit-group hidden">
+            <div>
+              <label for="inputFormTitle" class="edit-label">แก้ไขหัวข้อแบบฟอร์ม</label>
+              <input type="text" id="inputFormTitle" class="edit-input edit-input-title" value="รายงานการประชุมทีมสหวิชาชีพภายใน ครั้งที่ 11/2569">
+            </div>
+            <div>
+              <label for="inputFormDesc" class="edit-label">คำอธิบายแบบฟอร์ม</label>
+              <textarea id="inputFormDesc" class="edit-textarea" placeholder="ระบุคำอธิบายเพิ่มเติม (ถ้ามี)">คำอธิบายแบบฟอร์ม</textarea>
+            </div>
+            <p class="edit-hint">การเปลี่ยนแปลงหัวข้อจะถูกบันทึกโดยอัตโนมัติ กดปุ่ม "เสร็จสิ้น" ด้านบนเพื่อกลับสู่โหมดกรอกแบบฟอร์ม</p>
+          </div>
+
+          <div class="required-note">* ระบุว่าเป็นคำถามที่จำเป็น</div>
+        </div>
+
+        <!-- Card 2: Full Name -->
+        <div id="cardName" class="card">
+          <label for="inputFullName" id="displayNameLabelWrap" class="field-label">
+            <span id="displayNameLabel">ชื่อ-นามสกุล</span> <span class="req-star" aria-hidden="true">*</span>
+          </label>
+          <div id="nameLabelEditWrap" class="section-edit-wrap hidden">
+            <label for="inputNameLabel" class="edit-label">แก้ไขหัวข้อช่องกรอกที่ 1</label>
+            <input type="text" id="inputNameLabel" class="edit-input" value="ชื่อ-นามสกุล">
+          </div>
+          <input
+            type="text"
+            id="inputFullName"
+            name="fullName"
+            class="text-input"
+            placeholder="ข้อความคำตอบสั้นๆ"
+            autocomplete="name"
+            required
+            aria-required="true"
+            aria-describedby="errName"
+          >
+          <div id="errName" class="error-msg" role="alert">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span id="errNameText">กรุณากรอกชื่อ-นามสกุล</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Department / Group -->
+        <div id="cardDept" class="card" role="group" aria-labelledby="labelDept">
+          <div id="labelDept" class="field-label">
+            <span id="displayDeptLabel">กลุ่ม/ฝ่าย</span> <span class="req-star" aria-hidden="true">*</span>
+          </div>
+          <div id="deptLabelEditWrap" class="section-edit-wrap hidden">
+            <label for="inputDeptLabel" class="edit-label">แก้ไขหัวข้อช่องเลือกที่ 2</label>
+            <input type="text" id="inputDeptLabel" class="edit-input" value="กลุ่ม/ฝ่าย">
+          </div>
+          <div class="checkbox-group">
+            <label class="checkbox-item">
+              <input type="checkbox" name="department" value="บริหารทั่วไป">
+              <span>บริหารทั่วไป</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="department" value="กลุ่มส่งเสริมและพัฒนา">
+              <span>กลุ่มส่งเสริมและพัฒนา</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="department" value="กลุ่มคุ้มครองสวัสดิภาพ">
+              <span>กลุ่มคุ้มครองสวัสดิภาพ</span>
+            </label>
+          </div>
+          <div id="errDept" class="error-msg" role="alert">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span id="errDeptText">กรุณาเลือกกลุ่ม/ฝ่ายอย่างน้อย 1 รายการ</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Meeting Report PDF / Image Attachment -->
+        <div id="cardReport" class="card">
+          <div class="doc-header">
+            <div style="flex: 1; min-width: 180px;">
+              <h2 id="displayDocCaption" class="doc-caption">ชื่อภาพ / เอกสารรายงานการประชุม</h2>
+              <div id="docCaptionEditWrap" class="hidden" style="margin-top: 6px;">
+                <label for="inputDocCaption" class="edit-label">แก้ไขหัวข้อส่วนเอกสารรายงานการประชุม</label>
+                <input type="text" id="inputDocCaption" class="edit-input" value="ชื่อภาพ / เอกสารรายงานการประชุม">
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <input type="file" id="reportFileInput" class="file-input-hidden" accept="application/pdf,image/*" multiple>
+              <button type="button" id="btnPickFileTop" class="btn btn-secondary btn-sm hidden">เพิ่มไฟล์</button>
+              <button type="button" id="btnReplaceFileTop" class="btn btn-primary btn-sm hidden">เปลี่ยนไฟล์ใหม่ (ลบของเดิม)</button>
+            </div>
+          </div>
+
+          <!-- Empty Upload Zone (Admin Only) -->
+          <div id="uploadZone" class="upload-zone hidden">
+            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <polyline points="9 15 12 12 15 15"></polyline>
+            </svg>
+            <p class="upload-title">ยังไม่ได้แนบไฟล์รายงานการประชุม</p>
+            <p class="upload-sub">รองรับไฟล์ PDF หรือไฟล์ภาพ (JPG, PNG, WebP) สามารถเลือกหลายภาพได้</p>
+            <button type="button" id="btnPickFileMain" class="btn btn-primary btn-sm">เลือกไฟล์ PDF หรือไฟล์ภาพ</button>
+          </div>
+
+          <!-- Read-only Empty State (General Users when no file attached) -->
+          <div id="readonlyDocEmpty" class="readonly-doc-empty">
+            ยังไม่มีไฟล์เอกสารรายงานการประชุมที่แนบไว้
+          </div>
+
+          <!-- Preview Area -->
+          <div id="docPreviewList" class="doc-preview-list hidden"></div>
+          <div id="docError" class="doc-error hidden" role="alert"></div>
+        </div>
+
+        <!-- Card 5: Meeting Report Certification (Footer Section 1) -->
+        <div id="cardCert" class="card" role="group" aria-labelledby="labelCert">
+          <div id="labelCert" class="field-label">
+            <span id="displayCertLabel">การรับรองรายงานประชุม</span> <span class="req-star" aria-hidden="true">*</span>
+          </div>
+          <div id="certLabelEditWrap" class="section-edit-wrap hidden">
+            <label for="inputCertLabel" class="edit-label">แก้ไขหัวข้อส่วนรับรองรายงานประชุม</label>
+            <input type="text" id="inputCertLabel" class="edit-input" value="การรับรองรายงานประชุม">
+          </div>
+          <div class="checkbox-group">
+            <label class="checkbox-item">
+              <input type="checkbox" name="certification" value="รับรองรายงานการประชุม">
+              <span>รับรองรายงานการประชุม</span>
+            </label>
+            <label class="checkbox-item">
+              <input type="checkbox" name="certification" value="แก้ไขรายงานการประชุม">
+              <span>แก้ไขรายงานการประชุม</span>
+            </label>
+          </div>
+          <div id="errCert" class="error-msg" role="alert">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span id="errCertText">กรุณาเลือกการรับรองรายงานประชุมอย่างน้อย 1 รายการ</span>
+          </div>
+        </div>
+
+        <!-- Card 6: Revision Details (Footer Section 2) -->
+        <div id="cardRevision" class="card">
+          <label for="inputRevisionDetails" id="displayRevisionLabelWrap" class="field-label">
+            <span id="displayRevisionLabel">กรณีแก้ไขรายงานการประชุม รายละเอียดดังนี้</span>
+          </label>
+          <div id="revisionLabelEditWrap" class="section-edit-wrap hidden">
+            <label for="inputRevisionLabel" class="edit-label">แก้ไขหัวข้อช่องรายละเอียดการแก้ไข</label>
+            <input type="text" id="inputRevisionLabel" class="edit-input" value="กรณีแก้ไขรายงานการประชุม รายละเอียดดังนี้">
+          </div>
+          <textarea
+            id="inputRevisionDetails"
+            name="revisionDetails"
+            class="long-text-input"
+            rows="2"
+            placeholder="ข้อความคำตอบแบบยาว"
+          ></textarea>
+        </div>
+
+        <!-- Submit & Clear Row -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">ส่งแบบฟอร์ม</button>
+          <button type="button" id="btnClearForm" class="btn-clear">ล้างแบบฟอร์ม</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- RESPONSES VIEW -->
+    <section id="panelResponses" class="view-panel" role="tabpanel" aria-labelledby="tabResponses">
+      <div class="card title-card">
+        <div class="responses-header">
+          <h2 class="responses-title">รายงานการตอบรับข้อมูล</h2>
+          <div class="responses-controls">
+            <select id="filterDept" class="filter-select" aria-label="กรองตามกลุ่ม/ฝ่าย">
+              <option value="all">ทุกกลุ่ม/ฝ่าย</option>
+              <option value="บริหารทั่วไป">บริหารทั่วไป</option>
+              <option value="กลุ่มส่งเสริมและพัฒนา">กลุ่มส่งเสริมและพัฒนา</option>
+              <option value="กลุ่มคุ้มครองสวัสดิภาพ">กลุ่มคุ้มครองสวัสดิภาพ</option>
+            </select>
+            <button type="button" id="btnRefreshResponses" class="btn btn-secondary btn-sm">รีเฟรช</button>
+            <button type="button" id="btnExportXls" class="btn btn-primary btn-sm" disabled>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Export to XLS</span>
+            </button>
+            <button type="button" id="btnClearAllResponses" class="btn btn-ghost-danger hidden">ล้างทั้งหมด</button>
+          </div>
+        </div>
+
+        <div id="responsesEmpty" class="empty-state">
+          <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <p>ยังไม่มีข้อมูลการตอบรับ</p>
+        </div>
+
+        <div id="responsesTableWrap" class="table-wrap hidden">
+          <table>
+            <thead>
+              <tr>
+                <th class="col-num">ลำดับ</th>
+                <th>วัน-เวลาที่ตอบรับ</th>
+                <th>ชื่อ-นามสกุล</th>
+                <th>กลุ่ม/ฝ่าย</th>
+                <th>การรับรองรายงานประชุม</th>
+                <th>รายละเอียดการแก้ไข</th>
+                <th>หัวข้อรายงานการประชุม</th>
+                <th class="col-actions">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="responsesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="ขยายดูภาพรายงานการประชุม">
+    <div class="lightbox-box">
+      <button type="button" id="btnCloseLightbox" class="lightbox-close">ปิด</button>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="ภาพรายงานการประชุมขนาดขยาย">
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-box">
+      <h3 id="confirmModalTitle" class="modal-title">ยืนยันการลบข้อมูล</h3>
+      <p id="confirmModalBody" class="modal-body"></p>
+      <div class="modal-actions">
+        <button type="button" id="btnConfirmCancel" class="btn btn-secondary btn-sm">ยกเลิก</button>
+        <button type="button" id="btnConfirmOk" class="btn btn-primary btn-sm" style="background: var(--danger);">ยืนยัน</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <div class="modal-box">
+      <h3 id="adminLoginTitle" class="modal-title">เข้าสู่ระบบผู้ดูแลระบบ (Admin)</h3>
+      <p class="modal-body" style="margin-bottom: var(--space-3);">กรอกรหัสผ่าน Admin เพื่อแก้ไขหัวข้อ แนบไฟล์เอกสาร เผยแพร่แบบฟอร์ม และดูรายงานการตอบรับ</p>
+      <form id="adminLoginForm" novalidate>
+        <div class="modal-field">
+          <label for="inputAdminPass">รหัสผ่าน Admin</label>
+          <input type="password" id="inputAdminPass" class="edit-input" autocomplete="current-password" placeholder="กรอกรหัสผ่าน">
+        </div>
+        <p id="adminLoginError" class="modal-error hidden" role="alert"></p>
+        <p id="adminDefaultPassNote" class="modal-note">รหัสผ่านเริ่มต้นสำหรับใช้งานฝั่งเบราว์เซอร์: <strong>admin1234</strong> (สามารถเปลี่ยนได้หลังเข้าสู่ระบบ)</p>
+        <div class="modal-actions">
+          <button type="button" id="btnAdminLoginCancel" class="btn btn-secondary btn-sm">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary btn-sm">เข้าสู่ระบบ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Change Admin Password Modal -->
+  <div id="adminPassModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminPassTitle">
+    <div class="modal-box">
+      <h3 id="adminPassTitle" class="modal-title">เปลี่ยนรหัสผ่าน Admin</h3>
+      <form id="adminPassForm" novalidate>
+        <div class="modal-field">
+          <label for="inputCurrentPass">รหัสผ่านปัจจุบัน</label>
+          <input type="password" id="inputCurrentPass" class="edit-input" autocomplete="current-password">
+        </div>
+        <div class="modal-field">
+          <label for="inputNewPass">รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร)</label>
+          <input type="password" id="inputNewPass" class="edit-input" autocomplete="new-password">
+        </div>
+        <div class="modal-field">
+          <label for="inputConfirmNewPass">ยืนยันรหัสผ่านใหม่</label>
+          <input type="password" id="inputConfirmNewPass" class="edit-input" autocomplete="new-password">
+        </div>
+        <p id="adminPassError" class="modal-error hidden" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" id="btnAdminPassCancel" class="btn btn-secondary btn-sm">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary btn-sm">บันทึกรหัสผ่าน</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const FIREBASE_DB_URL = "https://skmranong-6e1c7-default-rtdb.asia-southeast1.firebasedatabase.app";
+      const MAX_FIREBASE_FILE_BYTES = 5 * 1024 * 1024; // 5 MB limit for RTDB base64 sync
+
+      const STORAGE_META_KEY = "ranong_meeting_meta_v1";
+      const STORAGE_PUBLISHED_META_KEY = "ranong_meeting_published_meta_v1";
+      const STORAGE_PUBLISH_KEY = "ranong_meeting_publish_v1";
+      const STORAGE_ADMIN_PASS_KEY = "ranong_meeting_admin_pass_v1";
+      const STORAGE_ADMIN_PASS_CHANGED_KEY = "ranong_meeting_admin_pass_changed_v1";
+      const STORAGE_RESP_KEY = "ranong_meeting_responses_v1";
+
+      const DEFAULT_META = {
+        title: "รายงานการประชุมทีมสหวิชาชีพภายใน ครั้งที่ 11/2569",
+        description: "คำอธิบายแบบฟอร์ม",
+        nameLabel: "ชื่อ-นามสกุล",
+        deptLabel: "กลุ่ม/ฝ่าย",
+        docCaption: "ชื่อภาพ / เอกสารรายงานการประชุม",
+        certLabel: "การรับรองรายงานประชุม",
+        revisionLabel: "กรณีแก้ไขรายงานการประชุม รายละเอียดดังนี้"
+      };
+
+      const DEFAULT_PUBLISH = {
+        isPublished: true,
+        publishedAt: null,
+        hasUnpublishedChanges: false
+      };
+
+      // State
+      let draftMeta = loadStorage(STORAGE_META_KEY, DEFAULT_META);
+      let publishedMeta = loadStorage(STORAGE_PUBLISHED_META_KEY, draftMeta);
+      let publishState = loadStorage(STORAGE_PUBLISH_KEY, DEFAULT_PUBLISH);
+      let adminPassword = loadStorage(STORAGE_ADMIN_PASS_KEY, "admin1234");
+      if (typeof adminPassword !== "string" || adminPassword.length < 4) adminPassword = "admin1234";
+      let hasChangedAdminPass = Boolean(loadStorage(STORAGE_ADMIN_PASS_CHANGED_KEY, false)) || adminPassword !== "admin1234";
+
+      let responses = loadStorage(STORAGE_RESP_KEY, []);
+      if (!Array.isArray(responses)) responses = [];
+
+      let draftFiles = [];     // { id, name, size, type, url, dataUrl, isPdf, synced }
+      let publishedFiles = []; // snapshot of files visible to general users
+      let isAdmin = false;
+      let isEditing = false;
+      let currentTab = "form";
+      let pendingConfirmAction = null;
+      let metaSyncTimer = null;
+      let filePickMode = "add";
+
+      // DOM refs
+      const tabForm = document.getElementById("tabForm");
+      const tabResponses = document.getElementById("tabResponses");
+      const panelForm = document.getElementById("panelForm");
+      const panelResponses = document.getElementById("panelResponses");
+      const btnToggleEdit = document.getElementById("btnToggleEdit");
+      const btnToggleEditText = document.getElementById("btnToggleEditText");
+      const btnAdminAuth = document.getElementById("btnAdminAuth");
+      const btnAdminAuthText = document.getElementById("btnAdminAuthText");
+
+      const adminBar = document.getElementById("adminBar");
+      const publishStatusPill = document.getElementById("publishStatusPill");
+      const publishStatusText = document.getElementById("publishStatusText");
+      const publishMetaText = document.getElementById("publishMetaText");
+      const btnPublishForm = document.getElementById("btnPublishForm");
+      const btnUnpublishForm = document.getElementById("btnUnpublishForm");
+      const btnOpenChangePass = document.getElementById("btnOpenChangePass");
+      const syncDot = document.getElementById("syncDot");
+      const syncText = document.getElementById("syncText");
+      const btnSyncNow = document.getElementById("btnSyncNow");
+      const unpublishedCard = document.getElementById("unpublishedCard");
+
+      const cardTitle = document.getElementById("cardTitle");
+      const titleViewMode = document.getElementById("titleViewMode");
+      const titleEditMode = document.getElementById("titleEditMode");
+      const displayFormTitle = document.getElementById("displayFormTitle");
+      const displayFormDesc = document.getElementById("displayFormDesc");
+      const inputFormTitle = document.getElementById("inputFormTitle");
+      const inputFormDesc = document.getElementById("inputFormDesc");
+
+      const cardReport = document.getElementById("cardReport");
+      const displayDocCaption = document.getElementById("displayDocCaption");
+      const docCaptionEditWrap = document.getElementById("docCaptionEditWrap");
+      const inputDocCaption = document.getElementById("inputDocCaption");
+
+      const meetingForm = document.getElementById("meetingForm");
+      const successCard = document.getElementById("successCard");
+      const successDetail = document.getElementById("successDetail");
+      const btnSubmitAnother = document.getElementById("btnSubmitAnother");
+      const btnGoResponses = document.getElementById("btnGoResponses");
+
+      const cardName = document.getElementById("cardName");
+      const displayNameLabelWrap = document.getElementById("displayNameLabelWrap");
+      const displayNameLabel = document.getElementById("displayNameLabel");
+      const nameLabelEditWrap = document.getElementById("nameLabelEditWrap");
+      const inputNameLabel = document.getElementById("inputNameLabel");
+      const errNameText = document.getElementById("errNameText");
+      const inputFullName = document.getElementById("inputFullName");
+      const cardDept = document.getElementById("cardDept");
+      const labelDept = document.getElementById("labelDept");
+      const displayDeptLabel = document.getElementById("displayDeptLabel");
+      const deptLabelEditWrap = document.getElementById("deptLabelEditWrap");
+      const inputDeptLabel = document.getElementById("inputDeptLabel");
+      const errDeptText = document.getElementById("errDeptText");
+      const deptCheckboxes = Array.from(document.querySelectorAll('input[name="department"]'));
+      const cardCert = document.getElementById("cardCert");
+      const labelCert = document.getElementById("labelCert");
+      const displayCertLabel = document.getElementById("displayCertLabel");
+      const certLabelEditWrap = document.getElementById("certLabelEditWrap");
+      const inputCertLabel = document.getElementById("inputCertLabel");
+      const errCertText = document.getElementById("errCertText");
+      const certCheckboxes = Array.from(document.querySelectorAll('input[name="certification"]'));
+      const cardRevision = document.getElementById("cardRevision");
+      const displayRevisionLabelWrap = document.getElementById("displayRevisionLabelWrap");
+      const displayRevisionLabel = document.getElementById("displayRevisionLabel");
+      const revisionLabelEditWrap = document.getElementById("revisionLabelEditWrap");
+      const inputRevisionLabel = document.getElementById("inputRevisionLabel");
+      const inputRevisionDetails = document.getElementById("inputRevisionDetails");
+      const btnClearForm = document.getElementById("btnClearForm");
+
+      const reportFileInput = document.getElementById("reportFileInput");
+      const uploadZone = document.getElementById("uploadZone");
+      const readonlyDocEmpty = document.getElementById("readonlyDocEmpty");
+      const btnPickFileMain = document.getElementById("btnPickFileMain");
+      const btnPickFileTop = document.getElementById("btnPickFileTop");
+      const btnReplaceFileTop = document.getElementById("btnReplaceFileTop");
+      const docPreviewList = document.getElementById("docPreviewList");
+      const docError = document.getElementById("docError");
+
+      const filterDept = document.getElementById("filterDept");
+      const btnRefreshResponses = document.getElementById("btnRefreshResponses");
+      const btnExportXls = document.getElementById("btnExportXls");
+      const btnClearAllResponses = document.getElementById("btnClearAllResponses");
+      const responsesEmpty = document.getElementById("responsesEmpty");
+      const responsesTableWrap = document.getElementById("responsesTableWrap");
+      const responsesTbody = document.getElementById("responsesTbody");
+
+      const lightboxModal = document.getElementById("lightboxModal");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const btnCloseLightbox = document.getElementById("btnCloseLightbox");
+
+      const confirmModal = document.getElementById("confirmModal");
+      const confirmModalTitle = document.getElementById("confirmModalTitle");
+      const confirmModalBody = document.getElementById("confirmModalBody");
+      const btnConfirmCancel = document.getElementById("btnConfirmCancel");
+      const btnConfirmOk = document.getElementById("btnConfirmOk");
+
+      const adminLoginModal = document.getElementById("adminLoginModal");
+      const adminLoginForm = document.getElementById("adminLoginForm");
+      const inputAdminPass = document.getElementById("inputAdminPass");
+      const adminLoginError = document.getElementById("adminLoginError");
+      const adminDefaultPassNote = document.getElementById("adminDefaultPassNote");
+      const btnAdminLoginCancel = document.getElementById("btnAdminLoginCancel");
+
+      const adminPassModal = document.getElementById("adminPassModal");
+      const adminPassForm = document.getElementById("adminPassForm");
+      const inputCurrentPass = document.getElementById("inputCurrentPass");
+      const inputNewPass = document.getElementById("inputNewPass");
+      const inputConfirmNewPass = document.getElementById("inputConfirmNewPass");
+      const adminPassError = document.getElementById("adminPassError");
+      const btnAdminPassCancel = document.getElementById("btnAdminPassCancel");
+
+      // Firebase Realtime Database REST helpers
+      function setSyncStatus(state, message) {
+        if (!syncDot || !syncText) return;
+        syncDot.className = "sync-dot " + state;
+        syncText.textContent = message;
+      }
+
+      async function fbRequest(path, method, body) {
+        const opts = { method: method || "GET" };
+        if (body !== undefined) {
+          opts.headers = { "Content-Type": "application/json" };
+          opts.body = JSON.stringify(body);
+        }
+        const res = await fetch(FIREBASE_DB_URL + path + ".json", opts);
+        if (!res.ok) {
+          const err = new Error("HTTP " + res.status);
+          err.status = res.status;
+          throw err;
+        }
+        return res.json();
+      }
+
+      function serializeFilesForFirebase(list) {
+        return list
+          .filter(function (f) { return Boolean(f.dataUrl); })
+          .map(function (f) {
+            return {
+              id: f.id,
+              name: f.name,
+              size: f.size,
+              type: f.type,
+              isPdf: f.isPdf,
+              dataUrl: f.dataUrl
+            };
+          });
+      }
+
+      function hydrateFilesFromFirebase(list) {
+        if (!Array.isArray(list)) return [];
+        return list
+          .filter(function (f) { return f && f.dataUrl; })
+          .map(function (f) {
+            return {
+              id: f.id || Date.now().toString(36),
+              name: f.name || "เอกสารรายงานการประชุม",
+              size: f.size || 0,
+              type: f.type || "",
+              isPdf: Boolean(f.isPdf),
+              dataUrl: f.dataUrl,
+              url: f.dataUrl,
+              synced: true
+            };
+          });
+      }
+
+      async function pushConfigToFirebase() {
+        setSyncStatus("loading", "กำลังบันทึกการตั้งค่าไปยัง Firebase...");
+        try {
+          await fbRequest("/meetingForm/config", "PUT", {
+            draftMeta: draftMeta,
+            publishedMeta: publishedMeta,
+            publishState: publishState,
+            adminPassword: adminPassword,
+            hasChangedAdminPass: hasChangedAdminPass,
+            updatedAt: new Date().toISOString()
+          });
+          setSyncStatus("ok", "เชื่อมต่อและซิงก์ Firebase แล้ว");
+        } catch (err) {
+          setSyncStatus("err", err.status === 401 || err.status === 403
+            ? "Firebase ปฏิเสธสิทธิ์เขียน (ตรวจสอบ Database Rules)"
+            : "ไม่สามารถซิงก์ Firebase ได้ (บันทึกไว้ในเครื่องชั่วคราว)");
+        }
+      }
+
+      async function pushFilesToFirebase() {
+        setSyncStatus("loading", "กำลังซิงก์ไฟล์เอกสารไปยัง Firebase...");
+        try {
+          const store = {};
+          const draftIds = [];
+          const publishedIds = [];
+
+          serializeFilesForFirebase(draftFiles).forEach(function (f) {
+            store[f.id] = f;
+            draftIds.push(f.id);
+          });
+          serializeFilesForFirebase(publishedFiles).forEach(function (f) {
+            if (!store[f.id]) store[f.id] = f;
+            publishedIds.push(f.id);
+          });
+
+          if (Object.keys(store).length === 0) {
+            await fbRequest("/meetingForm/files", "DELETE");
+          } else {
+            await fbRequest("/meetingForm/files", "PUT", {
+              store: store,
+              draftIds: draftIds,
+              publishedIds: publishedIds,
+              updatedAt: new Date().toISOString()
+            });
+          }
+          setSyncStatus("ok", "เชื่อมต่อและซิงก์ Firebase แล้ว");
+        } catch (err) {
+          setSyncStatus("err", err.status === 401 || err.status === 403
+            ? "Firebase ปฏิเสธสิทธิ์เขียนไฟล์ (ตรวจสอบ Database Rules)"
+            : "ซิงก์ไฟล์ไปยัง Firebase ไม่สำเร็จ (แสดงผลเฉพาะเครื่องนี้)");
+        }
+      }
+
+      async function syncFromFirebase() {
+        setSyncStatus("loading", "กำลังซิงก์ข้อมูลจาก Firebase...");
+        try {
+          const results = await Promise.all([
+            fbRequest("/meetingForm/config", "GET"),
+            fbRequest("/meetingForm/files", "GET"),
+            fbRequest("/meetingForm/responses", "GET")
+          ]);
+          const cfg = results[0];
+          const filesData = results[1];
+          const respData = results[2];
+
+          if (cfg && typeof cfg === "object") {
+            if (cfg.draftMeta) {
+              draftMeta = cfg.draftMeta;
+              saveStorage(STORAGE_META_KEY, draftMeta);
+            }
+            if (cfg.publishedMeta) {
+              publishedMeta = cfg.publishedMeta;
+              saveStorage(STORAGE_PUBLISHED_META_KEY, publishedMeta);
+            }
+            if (cfg.publishState) {
+              publishState = cfg.publishState;
+              saveStorage(STORAGE_PUBLISH_KEY, publishState);
+            }
+            if (typeof cfg.adminPassword === "string" && cfg.adminPassword.length >= 4) {
+              adminPassword = cfg.adminPassword;
+              saveStorage(STORAGE_ADMIN_PASS_KEY, adminPassword);
+            }
+            if (cfg.hasChangedAdminPass === true || adminPassword !== "admin1234") {
+              hasChangedAdminPass = true;
+              saveStorage(STORAGE_ADMIN_PASS_CHANGED_KEY, true);
+            }
+          }
+
+          if (filesData && typeof filesData === "object") {
+            if (filesData.store && typeof filesData.store === "object") {
+              const dIds = Array.isArray(filesData.draftIds) ? filesData.draftIds : [];
+              const pIds = Array.isArray(filesData.publishedIds) ? filesData.publishedIds : [];
+              draftFiles = hydrateFilesFromFirebase(dIds.map(function (id) { return filesData.store[id]; }));
+              publishedFiles = hydrateFilesFromFirebase(pIds.map(function (id) { return filesData.store[id]; }));
+            } else {
+              draftFiles = hydrateFilesFromFirebase(filesData.draftFiles);
+              publishedFiles = hydrateFilesFromFirebase(filesData.publishedFiles);
+            }
+          } else if (filesData === null) {
+            draftFiles = [];
+            publishedFiles = [];
+          }
+
+          if (respData && typeof respData === "object") {
+            responses = Object.values(respData)
+              .filter(function (item) { return item && item.fullName; })
+              .sort(function (a, b) {
+                return String(b.timestamp || "").localeCompare(String(a.timestamp || ""));
+              });
+            saveStorage(STORAGE_RESP_KEY, responses);
+          } else if (respData === null) {
+            responses = [];
+            saveStorage(STORAGE_RESP_KEY, responses);
+          }
+
+          renderRoleAndPublishUI();
+          if (currentTab === "responses") {
+            renderResponses();
+          }
+          setSyncStatus("ok", "เชื่อมต่อ Firebase แล้ว (อัปเดตล่าสุด " + formatThaiTimeOnly(new Date().toISOString()) + ")");
+        } catch (err) {
+          setSyncStatus("err", err.status === 401 || err.status === 403
+            ? "Firebase ปฏิเสธสิทธิ์เข้าถึง (ตรวจสอบ Database Rules)"
+            : "ไม่สามารถเชื่อมต่อ Firebase ได้ (ใช้งานข้อมูลในเครื่อง)");
+        }
+      }
+
+      function formatThaiTimeOnly(iso) {
+        try {
+          return new Intl.DateTimeFormat("th-TH", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+          }).format(new Date(iso)) + " น.";
+        } catch (e) {
+          return "";
+        }
+      }
+
+      // Storage helpers (best-effort)
+      function loadStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return typeof fallback === "object" && fallback !== null ? JSON.parse(JSON.stringify(fallback)) : fallback;
+          return JSON.parse(raw);
+        } catch (e) {
+          return typeof fallback === "object" && fallback !== null ? JSON.parse(JSON.stringify(fallback)) : fallback;
+        }
+      }
+
+      function saveStorage(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          // Ignore storage quota / sandbox restrictions
+        }
+      }
+
+      function getActiveMeta() {
+        return isAdmin ? draftMeta : publishedMeta;
+      }
+
+      function getActiveFiles() {
+        return isAdmin ? draftFiles : publishedFiles;
+      }
+
+      // Render meta headings
+      function renderMeta() {
+        const active = getActiveMeta();
+        const titleText = (active.title || "").trim() || DEFAULT_META.title;
+        const descText = active.description != null ? active.description : "";
+        const nameLabelText = (active.nameLabel || "").trim() || DEFAULT_META.nameLabel;
+        const deptLabelText = (active.deptLabel || "").trim() || DEFAULT_META.deptLabel;
+        const docCapText = (active.docCaption || "").trim() || DEFAULT_META.docCaption;
+        const certLabelText = (active.certLabel || "").trim() || DEFAULT_META.certLabel;
+        const revisionLabelText = (active.revisionLabel || "").trim() || DEFAULT_META.revisionLabel;
+
+        displayFormTitle.textContent = titleText;
+        displayFormDesc.textContent = descText;
+        displayFormDesc.classList.toggle("hidden", descText.trim() === "");
+        displayNameLabel.textContent = nameLabelText;
+        errNameText.textContent = "กรุณากรอก" + nameLabelText;
+        displayDeptLabel.textContent = deptLabelText;
+        errDeptText.textContent = "กรุณาเลือก" + deptLabelText + "อย่างน้อย 1 รายการ";
+        displayDocCaption.textContent = docCapText;
+        displayCertLabel.textContent = certLabelText;
+        errCertText.textContent = "กรุณาเลือก" + certLabelText + "อย่างน้อย 1 รายการ";
+        displayRevisionLabel.textContent = revisionLabelText;
+
+        inputFormTitle.value = draftMeta.title != null ? draftMeta.title : DEFAULT_META.title;
+        inputFormDesc.value = draftMeta.description != null ? draftMeta.description : "";
+        inputNameLabel.value = draftMeta.nameLabel != null ? draftMeta.nameLabel : DEFAULT_META.nameLabel;
+        inputDeptLabel.value = draftMeta.deptLabel != null ? draftMeta.deptLabel : DEFAULT_META.deptLabel;
+        inputDocCaption.value = draftMeta.docCaption != null ? draftMeta.docCaption : DEFAULT_META.docCaption;
+        inputCertLabel.value = draftMeta.certLabel != null ? draftMeta.certLabel : DEFAULT_META.certLabel;
+        inputRevisionLabel.value = draftMeta.revisionLabel != null ? draftMeta.revisionLabel : DEFAULT_META.revisionLabel;
+        document.title = titleText;
+      }
+
+      // Render Admin & Publish UI
+      function renderRoleAndPublishUI() {
+        btnAdminAuthText.textContent = isAdmin ? "ออกจากระบบ Admin" : "เข้าสู่ระบบ Admin";
+        tabResponses.classList.toggle("hidden", !isAdmin);
+        adminBar.classList.toggle("hidden", !isAdmin);
+        btnToggleEdit.classList.toggle("hidden", !isAdmin || currentTab !== "form");
+        btnGoResponses.classList.toggle("hidden", !isAdmin);
+
+        if (!isAdmin && currentTab === "responses") {
+          switchTab("form");
+        }
+        if (!isAdmin && isEditing) {
+          setEditMode(false);
+        }
+
+        // Publish status pill & actions (Admin bar)
+        if (publishState.isPublished && !publishState.hasUnpublishedChanges) {
+          publishStatusPill.className = "status-pill published";
+          publishStatusText.textContent = "เผยแพร่แล้ว";
+          publishMetaText.textContent = publishState.publishedAt
+            ? "เผยแพร่ล่าสุด " + formatThaiDateTime(publishState.publishedAt)
+            : "ผู้ใช้ทั่วไปสามารถเปิดดูและส่งแบบฟอร์มได้";
+          btnPublishForm.textContent = "เผยแพร่แล้ว";
+          btnPublishForm.classList.add("hidden");
+          btnUnpublishForm.classList.remove("hidden");
+        } else if (publishState.isPublished && publishState.hasUnpublishedChanges) {
+          publishStatusPill.className = "status-pill draft";
+          publishStatusText.textContent = "มีการแก้ไขที่ยังไม่เผยแพร่";
+          publishMetaText.textContent = "กดปุ่ม \"เผยแพร่การแก้ไข\" เพื่อให้ผู้ใช้ทั่วไปเห็นข้อมูลล่าสุด";
+          btnPublishForm.textContent = "เผยแพร่การแก้ไข";
+          btnPublishForm.classList.remove("hidden");
+          btnUnpublishForm.classList.remove("hidden");
+        } else {
+          publishStatusPill.className = "status-pill draft";
+          publishStatusText.textContent = "ฉบับร่าง (ยังไม่เผยแพร่)";
+          publishMetaText.textContent = "ผู้ใช้ทั่วไปจะยังไม่สามารถเปิดดูหรือส่งแบบฟอร์มได้";
+          btnPublishForm.textContent = "เผยแพร่แบบฟอร์ม";
+          btnPublishForm.classList.remove("hidden");
+          btnUnpublishForm.classList.add("hidden");
+        }
+
+        // Visibility for General Users when unpublished
+        const hideFormForUser = !isAdmin && !publishState.isPublished;
+        unpublishedCard.classList.toggle("hidden", !hideFormForUser);
+        if (hideFormForUser) {
+          meetingForm.classList.add("hidden");
+          successCard.classList.add("hidden");
+        } else if (successCard.classList.contains("hidden")) {
+          meetingForm.classList.remove("hidden");
+        }
+
+        renderMeta();
+        renderAttachments();
+      }
+
+      // Toggle Edit Mode (Admin Only)
+      function setEditMode(enabled) {
+        if (enabled && !isAdmin) return;
+        isEditing = enabled;
+        btnToggleEdit.classList.toggle("editing", enabled);
+        btnToggleEdit.setAttribute("aria-pressed", String(enabled));
+        btnToggleEditText.textContent = enabled ? "เสร็จสิ้น" : "แก้ไขหัวข้อ";
+
+        titleViewMode.classList.toggle("hidden", enabled);
+        titleEditMode.classList.toggle("hidden", !enabled);
+        cardTitle.classList.toggle("is-editing", enabled);
+
+        displayNameLabelWrap.classList.toggle("hidden", enabled);
+        nameLabelEditWrap.classList.toggle("hidden", !enabled);
+        cardName.classList.toggle("is-editing", enabled);
+
+        labelDept.classList.toggle("hidden", enabled);
+        deptLabelEditWrap.classList.toggle("hidden", !enabled);
+        cardDept.classList.toggle("is-editing", enabled);
+
+        displayDocCaption.classList.toggle("hidden", enabled);
+        docCaptionEditWrap.classList.toggle("hidden", !enabled);
+        cardReport.classList.toggle("is-editing", enabled);
+
+        labelCert.classList.toggle("hidden", enabled);
+        certLabelEditWrap.classList.toggle("hidden", !enabled);
+        cardCert.classList.toggle("is-editing", enabled);
+
+        displayRevisionLabelWrap.classList.toggle("hidden", enabled);
+        revisionLabelEditWrap.classList.toggle("hidden", !enabled);
+        cardRevision.classList.toggle("is-editing", enabled);
+
+        if (enabled) {
+          switchTab("form");
+          successCard.classList.add("hidden");
+          meetingForm.classList.remove("hidden");
+          inputFormTitle.focus();
+        }
+      }
+
+      btnToggleEdit.addEventListener("click", function () {
+        if (!isAdmin) return;
+        setEditMode(!isEditing);
+      });
+
+      function onMetaInput() {
+        if (!isAdmin) return;
+        draftMeta.title = inputFormTitle.value;
+        draftMeta.description = inputFormDesc.value;
+        draftMeta.nameLabel = inputNameLabel.value;
+        draftMeta.deptLabel = inputDeptLabel.value;
+        draftMeta.docCaption = inputDocCaption.value;
+        draftMeta.certLabel = inputCertLabel.value;
+        draftMeta.revisionLabel = inputRevisionLabel.value;
+        saveStorage(STORAGE_META_KEY, draftMeta);
+
+        if (publishState.isPublished && !publishState.hasUnpublishedChanges) {
+          publishState.hasUnpublishedChanges = true;
+          saveStorage(STORAGE_PUBLISH_KEY, publishState);
+          publishStatusPill.className = "status-pill draft";
+          publishStatusText.textContent = "มีการแก้ไขที่ยังไม่เผยแพร่";
+          publishMetaText.textContent = "กดปุ่ม \"เผยแพร่การแก้ไข\" เพื่อให้ผู้ใช้ทั่วไปเห็นข้อมูลล่าสุด";
+          btnPublishForm.textContent = "เผยแพร่การแก้ไข";
+          btnPublishForm.classList.remove("hidden");
+        }
+        renderMeta();
+
+        clearTimeout(metaSyncTimer);
+        metaSyncTimer = setTimeout(function () {
+          pushConfigToFirebase();
+        }, 800);
+      }
+
+      inputFormTitle.addEventListener("input", onMetaInput);
+      inputFormDesc.addEventListener("input", onMetaInput);
+      inputNameLabel.addEventListener("input", onMetaInput);
+      inputDeptLabel.addEventListener("input", onMetaInput);
+      inputDocCaption.addEventListener("input", onMetaInput);
+      inputCertLabel.addEventListener("input", onMetaInput);
+      inputRevisionLabel.addEventListener("input", onMetaInput);
+
+      // Publish / Unpublish (Admin Only)
+      btnPublishForm.addEventListener("click", function () {
+        if (!isAdmin) return;
+        publishedMeta = JSON.parse(JSON.stringify(draftMeta));
+        publishedFiles = draftFiles.slice();
+        publishState.isPublished = true;
+        publishState.hasUnpublishedChanges = false;
+        publishState.publishedAt = new Date().toISOString();
+
+        saveStorage(STORAGE_PUBLISHED_META_KEY, publishedMeta);
+        saveStorage(STORAGE_PUBLISH_KEY, publishState);
+
+        if (isEditing) setEditMode(false);
+        renderRoleAndPublishUI();
+        pushConfigToFirebase();
+        pushFilesToFirebase();
+      });
+
+      btnUnpublishForm.addEventListener("click", function () {
+        if (!isAdmin) return;
+        openConfirm(
+          "ยกเลิกการเผยแพร่แบบฟอร์ม",
+          "เมื่อยกเลิกการเผยแพร่ ผู้ใช้ทั่วไปจะไม่สามารถเข้าดูหรือส่งแบบฟอร์มได้ชั่วคราวจนกว่าจะกดเผยแพร่อีกครั้ง ต้องการดำเนินการต่อหรือไม่?",
+          function () {
+            publishState.isPublished = false;
+            publishState.hasUnpublishedChanges = false;
+            saveStorage(STORAGE_PUBLISH_KEY, publishState);
+            renderRoleAndPublishUI();
+            pushConfigToFirebase();
+          }
+        );
+      });
+
+      btnSyncNow.addEventListener("click", function () {
+        syncFromFirebase();
+      });
+
+      // Admin Auth Modal
+      function openAdminLogin() {
+        adminLoginError.classList.add("hidden");
+        adminLoginError.textContent = "";
+        inputAdminPass.value = "";
+        if (adminDefaultPassNote) {
+          adminDefaultPassNote.classList.toggle("hidden", hasChangedAdminPass || adminPassword !== "admin1234");
+        }
+        adminLoginModal.classList.add("open");
+        inputAdminPass.focus();
+      }
+
+      function closeAdminLogin() {
+        adminLoginModal.classList.remove("open");
+      }
+
+      btnAdminAuth.addEventListener("click", function () {
+        if (isAdmin) {
+          isAdmin = false;
+          if (isEditing) setEditMode(false);
+          renderRoleAndPublishUI();
+        } else {
+          openAdminLogin();
+        }
+      });
+
+      btnAdminLoginCancel.addEventListener("click", closeAdminLogin);
+      adminLoginModal.addEventListener("click", function (e) {
+        if (e.target === adminLoginModal) closeAdminLogin();
+      });
+
+      adminLoginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (inputAdminPass.value === adminPassword) {
+          isAdmin = true;
+          closeAdminLogin();
+          renderRoleAndPublishUI();
+          switchTab("responses");
+        } else {
+          adminLoginError.textContent = "รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง";
+          adminLoginError.classList.remove("hidden");
+          inputAdminPass.focus();
+        }
+      });
+
+      // Change Admin Password Modal
+      function openAdminPassModal() {
+        if (!isAdmin) return;
+        adminPassError.classList.add("hidden");
+        adminPassError.textContent = "";
+        inputCurrentPass.value = "";
+        inputNewPass.value = "";
+        inputConfirmNewPass.value = "";
+        adminPassModal.classList.add("open");
+        inputCurrentPass.focus();
+      }
+
+      function closeAdminPassModal() {
+        adminPassModal.classList.remove("open");
+      }
+
+      btnOpenChangePass.addEventListener("click", openAdminPassModal);
+      btnAdminPassCancel.addEventListener("click", closeAdminPassModal);
+      adminPassModal.addEventListener("click", function (e) {
+        if (e.target === adminPassModal) closeAdminPassModal();
+      });
+
+      adminPassForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!isAdmin) return;
+        if (inputCurrentPass.value !== adminPassword) {
+          adminPassError.textContent = "รหัสผ่านปัจจุบันไม่ถูกต้อง";
+          adminPassError.classList.remove("hidden");
+          inputCurrentPass.focus();
+          return;
+        }
+        if (inputNewPass.value.length < 4) {
+          adminPassError.textContent = "รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษร";
+          adminPassError.classList.remove("hidden");
+          inputNewPass.focus();
+          return;
+        }
+        if (inputNewPass.value !== inputConfirmNewPass.value) {
+          adminPassError.textContent = "ยืนยันรหัสผ่านใหม่ไม่ตรงกัน";
+          adminPassError.classList.remove("hidden");
+          inputConfirmNewPass.focus();
+          return;
+        }
+        adminPassword = inputNewPass.value;
+        hasChangedAdminPass = true;
+        saveStorage(STORAGE_ADMIN_PASS_KEY, adminPassword);
+        saveStorage(STORAGE_ADMIN_PASS_CHANGED_KEY, true);
+        closeAdminPassModal();
+        pushConfigToFirebase();
+      });
+
+      // Tabs
+      function switchTab(tab) {
+        if (tab === "responses" && !isAdmin) return;
+        currentTab = tab;
+        const isForm = tab === "form";
+        tabForm.classList.toggle("active", isForm);
+        tabForm.setAttribute("aria-selected", String(isForm));
+        tabResponses.classList.toggle("active", !isForm);
+        tabResponses.setAttribute("aria-selected", String(!isForm));
+
+        panelForm.classList.toggle("active", isForm);
+        panelResponses.classList.toggle("active", !isForm);
+        btnToggleEdit.classList.toggle("hidden", !isAdmin || !isForm);
+
+        if (!isForm) {
+          renderResponses();
+          syncFromFirebase();
+        }
+      }
+
+      tabForm.addEventListener("click", function () { switchTab("form"); });
+      tabResponses.addEventListener("click", function () { switchTab("responses"); });
+
+      // File Attachment Handling (PDF or Images - Admin Only)
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      }
+
+      function readFileAsDataUrl(file) {
+        return new Promise(function (resolve) {
+          const reader = new FileReader();
+          reader.onload = function () { resolve(typeof reader.result === "string" ? reader.result : null); };
+          reader.onerror = function () { resolve(null); };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function handleFiles(fileList) {
+        if (!isAdmin) return;
+        docError.classList.add("hidden");
+        docError.textContent = "";
+
+        const validFiles = [];
+        let rejectedCount = 0;
+        let oversizeCount = 0;
+
+        for (const file of Array.from(fileList || [])) {
+          const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+          const isImg = file.type.startsWith("image/");
+          if (isPdf || isImg) {
+            let dataUrl = null;
+            if (file.size <= MAX_FIREBASE_FILE_BYTES) {
+              dataUrl = await readFileAsDataUrl(file);
+            } else {
+              oversizeCount++;
+            }
+            validFiles.push({
+              id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+              name: file.name,
+              size: file.size,
+              type: file.type,
+              isPdf: isPdf,
+              dataUrl: dataUrl,
+              url: dataUrl || URL.createObjectURL(file),
+              synced: Boolean(dataUrl)
+            });
+          } else {
+            rejectedCount++;
+          }
+        }
+
+        if (rejectedCount > 0) {
+          docError.textContent = "รองรับเฉพาะไฟล์ PDF หรือไฟล์ภาพ (JPG, PNG, WebP) เท่านั้น";
+          docError.classList.remove("hidden");
+        } else if (oversizeCount > 0) {
+          docError.textContent = "ไฟล์ขนาดเกิน 5 MB จะแสดงตัวอย่างเฉพาะบนเครื่องนี้ และไม่สามารถซิงก์ผ่าน Firebase Realtime Database ได้";
+          docError.classList.remove("hidden");
+        }
+
+        if (validFiles.length > 0) {
+          if (filePickMode === "replace") {
+            draftFiles.forEach(function (oldFile) {
+              const stillInPublished = publishedFiles.some(function (f) { return f.id === oldFile.id; });
+              if (!stillInPublished && oldFile.url && oldFile.url.startsWith("blob:")) {
+                URL.revokeObjectURL(oldFile.url);
+              }
+            });
+            draftFiles = validFiles;
+          } else {
+            draftFiles = draftFiles.concat(validFiles);
+          }
+          if (publishState.isPublished) {
+            publishState.hasUnpublishedChanges = true;
+            saveStorage(STORAGE_PUBLISH_KEY, publishState);
+          }
+          renderRoleAndPublishUI();
+          pushConfigToFirebase();
+          pushFilesToFirebase();
+        }
+        filePickMode = "add";
+        reportFileInput.value = "";
+      }
+
+      function removeAttachment(id) {
+        if (!isAdmin) return;
+        const idx = draftFiles.findIndex(function (f) { return f.id === id; });
+        if (idx !== -1) {
+          const removed = draftFiles[idx];
+          draftFiles.splice(idx, 1);
+          const stillInPublished = publishedFiles.some(function (f) { return f.id === removed.id; });
+          if (!stillInPublished && removed.url && removed.url.startsWith("blob:")) {
+            URL.revokeObjectURL(removed.url);
+          }
+          if (publishState.isPublished) {
+            publishState.hasUnpublishedChanges = true;
+            saveStorage(STORAGE_PUBLISH_KEY, publishState);
+          }
+          renderRoleAndPublishUI();
+          pushConfigToFirebase();
+          pushFilesToFirebase();
+        }
+      }
+
+      function waitForPdfJs(timeoutMs) {
+        return new Promise(function (resolve) {
+          if (window.pdfjsLib) { resolve(window.pdfjsLib); return; }
+          const start = Date.now();
+          const timer = setInterval(function () {
+            if (window.pdfjsLib) {
+              clearInterval(timer);
+              resolve(window.pdfjsLib);
+            } else if (Date.now() - start >= (timeoutMs || 3500)) {
+              clearInterval(timer);
+              resolve(null);
+            }
+          }, 100);
+        });
+      }
+
+      function dataUrlToUint8Array(dataUrl) {
+        const parts = String(dataUrl).split(",");
+        if (parts.length < 2) return null;
+        const binStr = atob(parts[1]);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) {
+          bytes[i] = binStr.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      async function renderPdfAllPages(item, container) {
+        container.innerHTML = "";
+        const loadingEl = document.createElement("div");
+        loadingEl.className = "pdf-loading";
+        loadingEl.textContent = "กำลังโหลดหน้าเอกสาร PDF ทั้งหมด...";
+        container.appendChild(loadingEl);
+
+        try {
+          const pdfjsLib = await waitForPdfJs(3500);
+          if (!pdfjsLib) throw new Error("PDF.js unavailable");
+          if (!pdfjsLib.GlobalWorkerOptions.workerSrc) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+          }
+
+          let source;
+          if (item.url && item.url.startsWith("data:")) {
+            const bytes = dataUrlToUint8Array(item.url);
+            source = bytes ? { data: bytes } : item.url;
+          } else {
+            source = { url: item.url };
+          }
+
+          const pdf = await pdfjsLib.getDocument(source).promise;
+          if (!container.isConnected) return;
+
+          container.innerHTML = "";
+          const totalPages = pdf.numPages;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const containerWidth = Math.max(container.clientWidth || 600, 320);
+
+          for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+            if (!container.isConnected) return;
+            const page = await pdf.getPage(pageNum);
+            const baseViewport = page.getViewport({ scale: 1 });
+            const renderScale = (containerWidth / baseViewport.width) * dpr;
+            const viewport = page.getViewport({ scale: renderScale });
+
+            const pageCard = document.createElement("div");
+            pageCard.className = "pdf-page-card";
+
+            const canvas = document.createElement("canvas");
+            canvas.className = "pdf-page-canvas";
+            canvas.width = Math.floor(viewport.width);
+            canvas.height = Math.floor(viewport.height);
+
+            const ctx = canvas.getContext("2d");
+            await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+            pageCard.appendChild(canvas);
+
+            const label = document.createElement("div");
+            label.className = "pdf-page-label";
+            label.textContent = "หน้า " + pageNum + " / " + totalPages;
+            pageCard.appendChild(label);
+
+            container.appendChild(pageCard);
+          }
+        } catch (err) {
+          if (!container.isConnected) return;
+          container.innerHTML = "";
+          const pdfWrap = document.createElement("div");
+          pdfWrap.className = "pdf-frame-wrap";
+
+          const iframe = document.createElement("iframe");
+          iframe.className = "pdf-frame";
+          iframe.src = item.url;
+          iframe.title = "เอกสาร PDF: " + item.name;
+          pdfWrap.appendChild(iframe);
+          container.appendChild(pdfWrap);
+        }
+      }
+
+      function renderAttachments() {
+        const filesToShow = getActiveFiles();
+        const hasFiles = filesToShow.length > 0;
+
+        uploadZone.classList.toggle("hidden", !isAdmin || hasFiles);
+        readonlyDocEmpty.classList.toggle("hidden", isAdmin || hasFiles);
+        docPreviewList.classList.toggle("hidden", !hasFiles);
+        btnPickFileTop.classList.toggle("hidden", !isAdmin || !hasFiles);
+        btnReplaceFileTop.classList.toggle("hidden", !isAdmin || !hasFiles);
+
+        docPreviewList.innerHTML = "";
+        filesToShow.forEach(function (item) {
+          const wrapper = document.createElement("div");
+
+          const bar = document.createElement("div");
+          bar.className = "doc-file-bar";
+
+          const metaDiv = document.createElement("div");
+          metaDiv.className = "doc-file-meta";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "doc-file-name";
+          nameSpan.textContent = item.name;
+          nameSpan.title = item.name;
+
+          const sizeSpan = document.createElement("span");
+          sizeSpan.className = "doc-file-size";
+          sizeSpan.textContent = "(" + formatBytes(item.size) + ")";
+
+          metaDiv.appendChild(nameSpan);
+          metaDiv.appendChild(sizeSpan);
+
+          const actionsDiv = document.createElement("div");
+          actionsDiv.className = "doc-file-actions";
+
+          if (!item.isPdf) {
+            const zoomBtn = document.createElement("button");
+            zoomBtn.type = "button";
+            zoomBtn.className = "btn btn-secondary btn-sm";
+            zoomBtn.textContent = "ขยายดูภาพ";
+            zoomBtn.addEventListener("click", function () { openLightbox(item.url, item.name); });
+            actionsDiv.appendChild(zoomBtn);
+          }
+
+          if (isAdmin) {
+            const delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn btn-ghost-danger";
+            delBtn.textContent = "ลบไฟล์";
+            delBtn.addEventListener("click", function () { removeAttachment(item.id); });
+            actionsDiv.appendChild(delBtn);
+          }
+
+          bar.appendChild(metaDiv);
+          bar.appendChild(actionsDiv);
+          wrapper.appendChild(bar);
+
+          if (item.isPdf) {
+            const pagesStack = document.createElement("div");
+            pagesStack.className = "pdf-pages-stack";
+            wrapper.appendChild(pagesStack);
+            docPreviewList.appendChild(wrapper);
+            renderPdfAllPages(item, pagesStack);
+          } else {
+            const imgWrap = document.createElement("div");
+            imgWrap.className = "doc-image-frame";
+            imgWrap.style.marginTop = "8px";
+
+            const img = document.createElement("img");
+            img.src = item.url;
+            img.alt = item.name;
+            imgWrap.addEventListener("click", function () { openLightbox(item.url, item.name); });
+            imgWrap.appendChild(img);
+            wrapper.appendChild(imgWrap);
+            docPreviewList.appendChild(wrapper);
+          }
+        });
+      }
+
+      btnPickFileMain.addEventListener("click", function () {
+        if (!isAdmin) return;
+        filePickMode = "add";
+        reportFileInput.click();
+      });
+      btnPickFileTop.addEventListener("click", function () {
+        if (!isAdmin) return;
+        filePickMode = "add";
+        reportFileInput.click();
+      });
+      btnReplaceFileTop.addEventListener("click", function () {
+        if (!isAdmin) return;
+        filePickMode = "replace";
+        reportFileInput.click();
+      });
+      reportFileInput.addEventListener("change", function (e) { handleFiles(e.target.files); });
+
+      uploadZone.addEventListener("dragover", function (e) {
+        if (!isAdmin) return;
+        e.preventDefault();
+        uploadZone.classList.add("dragover");
+      });
+      uploadZone.addEventListener("dragleave", function () {
+        uploadZone.classList.remove("dragover");
+      });
+      uploadZone.addEventListener("drop", function (e) {
+        if (!isAdmin) return;
+        e.preventDefault();
+        uploadZone.classList.remove("dragover");
+        handleFiles(e.dataTransfer.files);
+      });
+
+      // Lightbox
+      function openLightbox(src, alt) {
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || "ภาพรายงานการประชุม";
+        lightboxModal.classList.add("open");
+      }
+      function closeLightbox() {
+        lightboxModal.classList.remove("open");
+        lightboxImg.src = "";
+      }
+      btnCloseLightbox.addEventListener("click", closeLightbox);
+      lightboxModal.addEventListener("click", function (e) {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      // Validation
+      function validateName() {
+        const valid = inputFullName.value.trim().length > 0;
+        cardName.classList.toggle("has-error", !valid);
+        inputFullName.setAttribute("aria-invalid", String(!valid));
+        return valid;
+      }
+
+      function getSelectedDepts() {
+        return deptCheckboxes.filter(function (cb) { return cb.checked; }).map(function (cb) { return cb.value; });
+      }
+
+      function validateDept() {
+        const valid = getSelectedDepts().length > 0;
+        cardDept.classList.toggle("has-error", !valid);
+        return valid;
+      }
+
+      function getSelectedCertifications() {
+        return certCheckboxes.filter(function (cb) { return cb.checked; }).map(function (cb) { return cb.value; });
+      }
+
+      function validateCert() {
+        const valid = getSelectedCertifications().length > 0;
+        cardCert.classList.toggle("has-error", !valid);
+        return valid;
+      }
+
+      inputFullName.addEventListener("blur", validateName);
+      inputFullName.addEventListener("input", function () {
+        if (cardName.classList.contains("has-error")) validateName();
+      });
+      deptCheckboxes.forEach(function (cb) {
+        cb.addEventListener("change", function () {
+          if (cardDept.classList.contains("has-error")) validateDept();
+        });
+      });
+      certCheckboxes.forEach(function (cb) {
+        cb.addEventListener("change", function () {
+          if (cardCert.classList.contains("has-error")) validateCert();
+        });
+      });
+
+      function resetFormFields() {
+        inputFullName.value = "";
+        deptCheckboxes.forEach(function (cb) { cb.checked = false; });
+        certCheckboxes.forEach(function (cb) { cb.checked = false; });
+        inputRevisionDetails.value = "";
+        cardName.classList.remove("has-error");
+        inputFullName.removeAttribute("aria-invalid");
+        cardDept.classList.remove("has-error");
+        cardCert.classList.remove("has-error");
+      }
+
+      btnClearForm.addEventListener("click", resetFormFields);
+
+      // Submit Form
+      meetingForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!isAdmin && !publishState.isPublished) return;
+
+        const isNameValid = validateName();
+        const isDeptValid = validateDept();
+        const isCertValid = validateCert();
+
+        if (!isNameValid) {
+          inputFullName.focus();
+          return;
+        }
+        if (!isDeptValid) {
+          deptCheckboxes[0].focus();
+          return;
+        }
+        if (!isCertValid) {
+          certCheckboxes[0].focus();
+          return;
+        }
+
+        const active = getActiveMeta();
+        const entry = {
+          id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          timestamp: new Date().toISOString(),
+          fullName: inputFullName.value.trim(),
+          departments: getSelectedDepts(),
+          certifications: getSelectedCertifications(),
+          revisionDetails: inputRevisionDetails.value.trim(),
+          meetingTitle: (active.title || "").trim() || DEFAULT_META.title
+        };
+
+        responses.unshift(entry);
+        saveStorage(STORAGE_RESP_KEY, responses);
+
+        if (isEditing) setEditMode(false);
+        resetFormFields();
+
+        successDetail.textContent = "บันทึกการตอบรับของ \"" + entry.fullName + "\" (" + entry.departments.join(", ") + ") เรียบร้อยแล้ว";
+        meetingForm.classList.add("hidden");
+        successCard.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+
+        fbRequest("/meetingForm/responses/" + encodeURIComponent(entry.id), "PUT", entry)
+          .then(function () {
+            setSyncStatus("ok", "เชื่อมต่อและซิงก์ Firebase แล้ว");
+          })
+          .catch(function () {
+            setSyncStatus("err", "บันทึกไว้ในเครื่องแล้ว แต่ไม่สามารถส่งไปยัง Firebase ได้");
+          });
+      });
+
+      btnSubmitAnother.addEventListener("click", function () {
+        successCard.classList.add("hidden");
+        if (isAdmin || publishState.isPublished) {
+          meetingForm.classList.remove("hidden");
+          inputFullName.focus();
+        }
+      });
+
+      btnGoResponses.addEventListener("click", function () {
+        if (!isAdmin) return;
+        successCard.classList.add("hidden");
+        meetingForm.classList.remove("hidden");
+        switchTab("responses");
+      });
+
+      // Format Thai DateTime
+      function formatThaiDateTime(iso) {
+        try {
+          const d = new Date(iso);
+          return new Intl.DateTimeFormat("th-TH", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+          }).format(d) + " น.";
+        } catch (e) {
+          return iso;
+        }
+      }
+
+      function getFilteredResponses() {
+        const selectedFilter = filterDept.value;
+        return selectedFilter === "all"
+          ? responses
+          : responses.filter(function (r) {
+              return Array.isArray(r.departments) && r.departments.indexOf(selectedFilter) !== -1;
+            });
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function exportResponsesToXls() {
+        if (!isAdmin) return;
+        const rows = getFilteredResponses();
+        if (rows.length === 0) return;
+
+        const tableRowsHtml = rows.map(function (item, idx) {
+          const depts = Array.isArray(item.departments) ? item.departments.join(", ") : "";
+          const certs = Array.isArray(item.certifications) && item.certifications.length > 0
+            ? item.certifications.join(", ")
+            : "-";
+          const revDetails = item.revisionDetails ? item.revisionDetails : "-";
+          return "<tr>" +
+            "<td>" + (idx + 1) + "</td>" +
+            "<td>" + escapeHtml(formatThaiDateTime(item.timestamp)) + "</td>" +
+            "<td>" + escapeHtml(item.fullName) + "</td>" +
+            "<td>" + escapeHtml(depts) + "</td>" +
+            "<td>" + escapeHtml(certs) + "</td>" +
+            "<td>" + escapeHtml(revDetails) + "</td>" +
+            "</tr>";
+        }).join("");
+
+        const htmlDoc =
+          '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">' +
+          "<head><meta charset=\"UTF-8\">" +
+          "<style>" +
+          "table{border-collapse:collapse;font-family:Tahoma,Arial,sans-serif;font-size:11pt;}" +
+          "th,td{border:1px solid #cbd5e1;padding:6px 10px;text-align:left;vertical-align:top;}" +
+          "th{background-color:#e6f4f1;color:#065f52;font-weight:bold;}" +
+          "</style></head><body>" +
+          "<table><thead><tr>" +
+          "<th>ลำดับ</th><th>วัน-เวลาที่ตอบรับ</th><th>ชื่อ-นามสกุล</th><th>กลุ่ม/ฝ่าย</th><th>การรับรองรายงานประชุม</th><th>รายละเอียดการแก้ไข</th>" +
+          "</tr></thead><tbody>" + tableRowsHtml + "</tbody></table></body></html>";
+
+        const blob = new Blob(["\uFEFF" + htmlDoc], { type: "application/vnd.ms-excel;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const now = new Date();
+        const pad = function (n) { return String(n).padStart(2, "0"); };
+        const dateStamp = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+        const filename = "รายงานการตอบรับ_สคม_ระนอง_" + dateStamp + ".xls";
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      // Render Responses Table (Admin Only)
+      function renderResponses() {
+        const filtered = getFilteredResponses();
+
+        btnClearAllResponses.classList.toggle("hidden", !isAdmin || responses.length === 0);
+        btnExportXls.disabled = !isAdmin || filtered.length === 0;
+
+        if (filtered.length === 0) {
+          responsesEmpty.classList.remove("hidden");
+          responsesTableWrap.classList.add("hidden");
+          responsesEmpty.querySelector("p").textContent =
+            responses.length === 0 ? "ยังไม่มีข้อมูลการตอบรับ" : "ไม่พบข้อมูลการตอบรับในกลุ่ม/ฝ่ายที่เลือก";
+          return;
+        }
+
+        responsesEmpty.classList.add("hidden");
+        responsesTableWrap.classList.remove("hidden");
+        responsesTbody.innerHTML = "";
+
+        filtered.forEach(function (item, idx) {
+          const tr = document.createElement("tr");
+          const certs = Array.isArray(item.certifications) ? item.certifications : [];
+          const isNotCertified = certs.indexOf("แก้ไขรายงานการประชุม") !== -1 ||
+            (certs.length > 0 && certs.indexOf("รับรองรายงานการประชุม") === -1);
+          if (isNotCertified) {
+            tr.className = "row-not-certified";
+          }
+
+          const tdNum = document.createElement("td");
+          tdNum.className = "col-num";
+          tdNum.textContent = String(idx + 1);
+
+          const tdTime = document.createElement("td");
+          tdTime.style.whiteSpace = "nowrap";
+          tdTime.textContent = formatThaiDateTime(item.timestamp);
+
+          const tdName = document.createElement("td");
+          tdName.style.fontWeight = "500";
+          tdName.textContent = item.fullName;
+
+          const tdDept = document.createElement("td");
+          const deptWrap = document.createElement("div");
+          deptWrap.className = "dept-list";
+          (item.departments || []).forEach(function (d) {
+            const tag = document.createElement("span");
+            tag.className = "dept-tag";
+            tag.textContent = d;
+            deptWrap.appendChild(tag);
+          });
+          tdDept.appendChild(deptWrap);
+
+          const tdCert = document.createElement("td");
+          if (certs.length > 0) {
+            const certWrap = document.createElement("div");
+            certWrap.className = "dept-list";
+            certs.forEach(function (c) {
+              const tag = document.createElement("span");
+              tag.className = c === "แก้ไขรายงานการประชุม" ? "dept-tag cert-tag-revision" : "dept-tag";
+              tag.textContent = c;
+              certWrap.appendChild(tag);
+            });
+            tdCert.appendChild(certWrap);
+          } else {
+            tdCert.textContent = "-";
+          }
+
+          const tdRev = document.createElement("td");
+          tdRev.style.whiteSpace = "pre-wrap";
+          tdRev.textContent = item.revisionDetails ? item.revisionDetails : "-";
+
+          const tdTitle = document.createElement("td");
+          tdTitle.textContent = item.meetingTitle || DEFAULT_META.title;
+
+          const tdAct = document.createElement("td");
+          tdAct.className = "col-actions";
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-ghost-danger";
+          delBtn.textContent = "ลบ";
+          delBtn.setAttribute("aria-label", "ลบรายการของ " + item.fullName);
+          delBtn.addEventListener("click", function () {
+            if (!isAdmin) return;
+            openConfirm(
+              "ยืนยันการลบรายการ",
+              "ต้องการลบข้อมูลการตอบรับของ \"" + item.fullName + "\" ใช่หรือไม่?",
+              function () {
+                responses = responses.filter(function (r) { return r.id !== item.id; });
+                saveStorage(STORAGE_RESP_KEY, responses);
+                renderResponses();
+                fbRequest("/meetingForm/responses/" + encodeURIComponent(item.id), "DELETE").catch(function () {});
+              }
+            );
+          });
+          tdAct.appendChild(delBtn);
+
+          tr.appendChild(tdNum);
+          tr.appendChild(tdTime);
+          tr.appendChild(tdName);
+          tr.appendChild(tdDept);
+          tr.appendChild(tdCert);
+          tr.appendChild(tdRev);
+          tr.appendChild(tdTitle);
+          tr.appendChild(tdAct);
+          responsesTbody.appendChild(tr);
+        });
+      }
+
+      filterDept.addEventListener("change", renderResponses);
+      btnRefreshResponses.addEventListener("click", function () {
+        if (!isAdmin) return;
+        syncFromFirebase();
+      });
+      btnExportXls.addEventListener("click", exportResponsesToXls);
+
+      btnClearAllResponses.addEventListener("click", function () {
+        if (!isAdmin) return;
+        openConfirm(
+          "ยืนยันการล้างข้อมูลทั้งหมด",
+          "ต้องการลบข้อมูลการตอบรับทั้งหมดใช่หรือไม่? การดำเนินการนี้ไม่สามารถย้อนกลับได้",
+          function () {
+            responses = [];
+            saveStorage(STORAGE_RESP_KEY, responses);
+            renderResponses();
+            fbRequest("/meetingForm/responses", "DELETE").catch(function () {});
+          }
+        );
+      });
+
+      // Confirm Modal
+      function openConfirm(title, message, onConfirm) {
+        confirmModalTitle.textContent = title;
+        confirmModalBody.textContent = message;
+        pendingConfirmAction = onConfirm;
+        confirmModal.classList.add("open");
+      }
+
+      function closeConfirm() {
+        confirmModal.classList.remove("open");
+        pendingConfirmAction = null;
+      }
+
+      btnConfirmCancel.addEventListener("click", closeConfirm);
+      btnConfirmOk.addEventListener("click", function () {
+        if (typeof pendingConfirmAction === "function") pendingConfirmAction();
+        closeConfirm();
+      });
+      confirmModal.addEventListener("click", function (e) {
+        if (e.target === confirmModal) closeConfirm();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeLightbox();
+          closeConfirm();
+          closeAdminLogin();
+          closeAdminPassModal();
+        }
+      });
+
+      // Initialize
+      renderRoleAndPublishUI();
+      syncFromFirebase();
+    })();
+  </script>
+</body>
+</html>
